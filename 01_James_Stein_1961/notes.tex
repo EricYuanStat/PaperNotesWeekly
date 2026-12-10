@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+
+\title{\textbf{Reading Notes: Estimation with Quadratic Loss}}
+\author{W. James and Charles Stein (1961)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Background and Motivation}
+
+\noindent\textbf{Background and Previous Work}:
+
+Mean squared error (MSE) is commonly used to evaluate the performance of an estimator. Gauss studied least squares estimators, and Markov established their optimality among linear unbiased estimators under certain conditions. Fisher discussed the approximate optimality of maximum likelihood estimators in large samples.
+
+Pitman (1939) studied best invariant estimators for location and scale parameters, while Wald (1939) investigated the admissibility of estimators for location parameters. Stein (1956) showed that the usual estimator of a multivariate normal mean is inadmissible under quadratic loss when the dimension is at least three.
+
+\noindent\textbf{Research Question}:
+
+This paper investigates the optimality of natural estimators under quadratic loss. In particular, Section 2 focuses on three questions: (1) Is the usual estimator of a multivariate normal mean admissible? (2) Can we construct an estimator with uniformly smaller risk? (3) How can these results be extended to more general estimation problems?
+
+\noindent\textbf{Main Contributions}:
+
+(1) Provide a new proof of the inadmissibility of the usual estimator when $p\geq 3$. 
+(2) Construct an explicit shrinkage estimator and derive its theoretical risk. 
+(3) Determine the optimal shrinkage parameter within the proposed class of estimators.  
+(4) Extend the results to unknown variance, unknown covariance matrices, general loss functions, and non-normal distributions.
+
+\section{Model Setup}
+Suppose that $\mathbf{X}\sim N_p(\boldsymbol{\xi},\mathbf{I}_p)$, where $\boldsymbol{\xi}=E(\mathbf{X})$ is an unknown mean vector and $\mathbf{I}_p$ is the identity covariance matrix.
+
+\noindent\textbf{Loss Function.}
+The objective is to estimate $\boldsymbol{\xi}$ under quadratic loss:
+$L(\boldsymbol{\xi},\hat{\boldsymbol{\xi}})
+=(\boldsymbol{\xi}-\hat{\boldsymbol{\xi}})'
+(\boldsymbol{\xi}-\hat{\boldsymbol{\xi}})
+=\|\boldsymbol{\xi}-\hat{\boldsymbol{\xi}}\|^2$,
+with $\|\mathbf{x}\|^2=\mathbf{x}'\mathbf{x}$.
+
+\noindent\textbf{Usual Estimator.}
+The usual estimator is $\varphi_0(\mathbf{X})=\mathbf{X}$, which is unbiased since $E[\varphi_0(\mathbf{X})]=\boldsymbol{\xi}$.
+
+\noindent\textbf{Risk Function.}
+The risk of the usual estimator is
+\[
+\begin{aligned}
+\rho(\boldsymbol{\xi},\varphi_0)
+&=E[L(\boldsymbol{\xi},\varphi_0(\mathbf{X}))]\\
+&=E[(\mathbf{X}-\boldsymbol{\xi})'
+(\mathbf{X}-\boldsymbol{\xi})]\\
+&=\operatorname{tr}\{E[(\mathbf{X}-\boldsymbol{\xi})
+(\mathbf{X}-\boldsymbol{\xi})']\}\\
+&=\operatorname{tr}(\mathbf{I}_p)=p.
+\end{aligned}
+\]
+The risk is constant and independent of $\boldsymbol{\xi}$. The usual estimator has minimum risk among unbiased estimators. However, optimality within these restricted classes does not necessarily imply admissibility.
+
+\section{Proposed Methodology}
+
+\noindent\textbf{James--Stein Estimator.}
+Although the usual estimator $\varphi_0(\mathbf{X})=\mathbf{X}$ is unbiased, it is inadmissible under quadratic loss when $p\geq 3$. James and Stein proposed the following estimator:
+\[
+\varphi_1(\mathbf{X})
+=\left(1-\frac{p-2}{\|\mathbf{X}\|^2}\right)\mathbf{X}.
+\]
+Its risk is
+\[
+\rho(\boldsymbol{\xi},\varphi_1)
+=p-E\left[\frac{(p-2)^2}{p-2+2K}\right]<p,
+\]
+where $K\sim\operatorname{Poisson}(\|\boldsymbol{\xi}\|^2/2)$.
+Thus, $\varphi_1$ uniformly dominates the usual estimator $\varphi_0$ when $p\geq 3$.
+
+\noindent\textbf{General Class of Estimators.}
+To derive the above result, the authors considered a more general class of estimators:
+\[
+\varphi_2(\mathbf{X})
+=\left(1-\frac{b}{\|\mathbf{X}\|^2}\right)\mathbf{X},
+\qquad b>0.
+\]
+The parameter $b$ controls the strength of shrinkage, and the factor $1-b/\|\mathbf{X}\|^2$ depends on the observed data.
+
+The objective is to determine the optimal value of $b$ by minimizing the risk of $\varphi_2$ for all $\boldsymbol{\xi}$.
+
+\section{Theoretical Analysis}
+
+\noindent\textbf{Risk Decomposition.}
+Consider the general estimator
+$\varphi_2(\mathbf{X})=(1-b/\|\mathbf{X}\|^2)\mathbf{X}$.
+Its risk can be decomposed as
+\begin{align*}
+\rho(\boldsymbol{\xi},\varphi_2)
+&=E\left\|\left(1-\frac{b}{\|\mathbf{X}\|^2}\right)
+\mathbf{X}-\boldsymbol{\xi}\right\|^2\\
+&=E\left\|(\mathbf{X}-\boldsymbol{\xi})
+-\frac{b}{\|\mathbf{X}\|^2}\mathbf{X}\right\|^2\\
+&=E\|\mathbf{X}-\boldsymbol{\xi}\|^2
+-2bE\frac{(\mathbf{X}-\boldsymbol{\xi})'\mathbf{X}}
+{\|\mathbf{X}\|^2}
++b^2E\frac{1}{\|\mathbf{X}\|^2}\\
+&=p-2bE\frac{(\mathbf{X}-\boldsymbol{\xi})'\mathbf{X}}
+{\|\mathbf{X}\|^2}
++b^2E\frac{1}{\|\mathbf{X}\|^2}.
+\end{align*}
+Therefore, the main task is to evaluate two expectations:
+$E[1/\|\mathbf{X}\|^2]$ and
+$E[(\mathbf{X}-\boldsymbol{\xi})'\mathbf{X}/\|\mathbf{X}\|^2]$.
+
+\medskip
+\noindent\textbf{Expectation of the Inverse Squared Norm.}
+Since $\mathbf{X}\sim N_p(\boldsymbol{\xi},\mathbf{I}_p)$,
+\[
+\|\mathbf{X}\|^2
+\sim\chi_p^2(\|\boldsymbol{\xi}\|^2).
+\]
+The noncentral chi-square distribution can be represented as a Poisson mixture of central chi-square distributions. Let
+\[
+K\sim\operatorname{Poisson}
+\left(\frac{\|\boldsymbol{\xi}\|^2}{2}\right),
+\qquad
+W\mid K\sim\chi_{p+2K}^2.
+\]
+Then $W$ and $\|\mathbf{X}\|^2$ have the same distribution.
+For a central chi-square random variable $Q\sim\chi_m^2$,
+\(
+E\left(\frac{1}{Q}\right)
+=\frac{1}{m-2},\quad m>2.
+\)
+By the law of total expectation,
+\[
+E\frac{1}{\|\mathbf{X}\|^2}
+=E\frac{1}{W}
+=E\left[E\left(\frac{1}{W}\mid K\right)\right]
+={E\frac{1}{p-2+2K}}.
+\]
+
+\medskip
+\noindent\textbf{Orthogonal Decomposition.}
+To evaluate the cross-product expectation, for
+$\boldsymbol{\xi}\neq\mathbf{0}$, define
+\[
+U=\frac{\boldsymbol{\xi}'\mathbf{X}}
+{\|\boldsymbol{\xi}\|},
+\qquad
+V=\left\|\mathbf{X}
+-\frac{\boldsymbol{\xi}'\mathbf{X}}
+{\|\boldsymbol{\xi}\|^2}
+\boldsymbol{\xi}\right\|^2.
+\]
+Here, $U$ is the scalar projection of $\mathbf{X}$ onto the direction
+of $\boldsymbol{\xi}$, while $V$ is the squared norm of the
+orthogonal component. By orthogonal decomposition,
+\[
+W=\|\mathbf{X}\|^2=U^2+V.
+\]
+Since the two components are orthogonal projections of a normal
+random vector,
+\[
+U\sim N(\|\boldsymbol{\xi}\|,1),\qquad
+V\sim\chi_{p-1}^2,\qquad U\perp V.
+\]
+
+\medskip
+\noindent\textbf{Joint Density of $U$ and $W$.}
+By independence, the joint density of $U$ and $V$ is
+\[
+f_{U,V}(u,v)=
+\frac{
+v^{(p-3)/2}
+\exp\{-\frac12(u-\|\boldsymbol{\xi}\|)^2-\frac v2\}
+}
+{\sqrt{2\pi}\,2^{(p-1)/2}\Gamma((p-1)/2)},
+\quad v>0.
+\]
+Using the transformation $w=u^2+v$, we have $v=w-u^2$,
+and the absolute Jacobian determinant is one. Therefore,
+\[
+f_{U,W}(u,w)=
+\frac{
+(w-u^2)^{(p-3)/2}
+\exp\{-\frac12\|\boldsymbol{\xi}\|^2
++\|\boldsymbol{\xi}\|u-\frac w2\}
+}
+{\sqrt{2\pi}\,2^{(p-1)/2}\Gamma((p-1)/2)},
+\quad w>u^2.
+\]
+
+\medskip
+\noindent\textbf{Evaluation of the Cross-product Expectation.}
+Using the definitions of $U$ and $W$,
+\begin{align*}
+E\frac{(\mathbf{X}-\boldsymbol{\xi})'\mathbf{X}}
+{\|\mathbf{X}\|^2}
+&=E\frac{\|\mathbf{X}\|^2-\boldsymbol{\xi}'\mathbf{X}}
+{\|\mathbf{X}\|^2}\\
+&=1-\|\boldsymbol{\xi}\|E\frac{U}{W}.
+\end{align*}
+The expectation $E(U/W)$ can be written as
+\begin{align*}
+E\frac{U}{W}
+&=\frac{e^{-\|\boldsymbol{\xi}\|^2/2}}
+{\sqrt{2\pi}\,2^{(p-1)/2}\Gamma((p-1)/2)}\\
+&\quad\times\int_0^\infty
+\int_{-\sqrt{w}}^{\sqrt{w}}
+\frac{u}{w}(w-u^2)^{(p-3)/2}
+e^{\|\boldsymbol{\xi}\|u-w/2}\,du\,dw.
+\end{align*}
+Let $t=u/\sqrt{w}$, so that $u=t\sqrt{w}$ and
+$du=\sqrt{w}\,dt$. The double integral becomes
+\begin{align*}
+&\int_0^\infty w^{(p-3)/2}e^{-w/2}
+\int_{-1}^{1}t(1-t^2)^{(p-3)/2}
+e^{\|\boldsymbol{\xi}\|t\sqrt{w}}\,dt\,dw\\
+&=\sum_{i=0}^\infty
+\frac{\|\boldsymbol{\xi}\|^i}{i!}
+\int_0^\infty w^{(p+i-3)/2}e^{-w/2}\,dw
+\int_{-1}^1 t^{i+1}(1-t^2)^{(p-3)/2}\,dt.
+\end{align*}
+The second integral is zero when $i$ is even because its
+integrand is an odd function. Let $i=2j+1$. Then the
+remaining terms are
+\begin{align*}
+&\sum_{j=0}^\infty
+\frac{\|\boldsymbol{\xi}\|^{2j+1}}{(2j+1)!}
+\int_0^\infty w^{p/2+j-1}e^{-w/2}\,dw\\
+&\qquad\times
+\int_{-1}^1t^{2j+2}(1-t^2)^{(p-3)/2}\,dt\\
+&=\sum_{j=0}^\infty
+\frac{\|\boldsymbol{\xi}\|^{2j+1}}{(2j+1)!}
+2^{p/2+j}\Gamma(p/2+j)
+B\left(j+\frac32,\frac{p-1}{2}\right).
+\end{align*}
+By
+\(
+B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)},
+\)
+with
+$\Gamma(x+1)=x\Gamma(x)$ and
+$\Gamma(1/2)=\sqrt{\pi}$, we obtain
+\[
+E\frac{U}{W}
+=\|\boldsymbol{\xi}\|e^{-\|\boldsymbol{\xi}\|^2/2}
+\sum_{j=0}^\infty
+\frac{(\|\boldsymbol{\xi}\|^2/2)^j}
+{j!(p+2j)}.
+\]
+Therefore,
+\begin{align*}
+&E\frac{(\mathbf{X}-\boldsymbol{\xi})'\mathbf{X}}
+{\|\mathbf{X}\|^2}\\
+&=1-\|\boldsymbol{\xi}\|E\frac{U}{W}\\
+&=e^{-\|\boldsymbol{\xi}\|^2/2}
+\left\{
+\sum_{i=0}^\infty
+\frac{(\|\boldsymbol{\xi}\|^2/2)^i}{i!}
+-\|\boldsymbol{\xi}\|^2
+\sum_{j=0}^\infty
+\frac{(\|\boldsymbol{\xi}\|^2/2)^j}{j!(p+2j)}
+\right\}\\
+&=e^{-\|\boldsymbol{\xi}\|^2/2}
+\sum_{i=0}^\infty
+\frac{(\|\boldsymbol{\xi}\|^2/2)^i}{i!}
+\left(1-\frac{2i}{p-2+2i}\right)\\
+&=e^{-\|\boldsymbol{\xi}\|^2/2}
+\sum_{i=0}^\infty
+\frac{(\|\boldsymbol{\xi}\|^2/2)^i}{i!}
+\frac{p-2}{p-2+2i}\\
+&=(p-2)E\frac{1}{p-2+2K}.
+\end{align*}
+The third equality follows by shifting the summation index
+$i=j+1$. The last equality follows from the probability
+mass function of the Poisson distribution.
+
+\medskip
+\noindent\textbf{Risk Minimization.}
+Combining the two expectations, the risk function becomes
+\begin{align*}
+\rho(\boldsymbol{\xi},\varphi_2)
+&=p-2b(p-2)E\frac{1}{p-2+2K}
++b^2E\frac{1}{p-2+2K}\\
+&=p+[b^2-2b(p-2)]E\frac{1}{p-2+2K}.
+\end{align*}
+Taking the first derivative with respect to $b$,
+\[
+\frac{\partial\rho(\boldsymbol{\xi},\varphi_2)}
+{\partial b}
+=2[b-(p-2)]E\frac{1}{p-2+2K}=0.
+\]
+\[
+b^*=p-2.
+\]
+The second derivative is
+\[
+\frac{\partial^2\rho(\boldsymbol{\xi},\varphi_2)}
+{\partial b^2}
+=2E\frac{1}{p-2+2K}>0.
+\]
+Thus, $b^*=p-2$ is the unique global minimizer within
+the proposed class for every $\boldsymbol{\xi}$.
+
+\section{Extensions}
+
+\noindent\textbf{Unknown Variance.}
+Suppose that $\mathbf{X}\sim N_p(\boldsymbol{\xi},\sigma^2\mathbf{I}_p)$,
+where both $\boldsymbol{\xi}$ and $\sigma^2$ are unknown.
+An additional statistic $S$ is observed, with
+$S/\sigma^2\sim\chi_n^2$ and $S\perp\mathbf{X}$.
+The authors propose the estimator
+\[
+\varphi_3(\mathbf{X},S)
+=\left(1-\frac{aS}{\|\mathbf{X}\|^2}\right)\mathbf{X}.
+\]
+Using a similar risk minimization procedure, the optimal parameter is
+$a^*=(p-2)/(n+2)$, and the corresponding risk is
+\[
+\rho(\boldsymbol{\xi},\varphi_3)
+=\sigma^2\left[
+p-\frac{n}{n+2}(p-2)^2
+E\frac{1}{p-2+2K}
+\right],
+\]
+where $K\sim\operatorname{Poisson}
+(\|\boldsymbol{\xi}\|^2/(2\sigma^2))$.
+For $p\geq3$, the proposed estimator has smaller risk than the
+usual estimator, whose risk is $p\sigma^2$.
+
+\noindent\textbf{Unknown Covariance Matrix.}
+Suppose that $\mathbf{X}\sim N_p(\boldsymbol{\xi},\boldsymbol{\Sigma})$,
+where both $\boldsymbol{\xi}$ and $\boldsymbol{\Sigma}$ are unknown.
+An independent Wishart matrix
+$\mathbf{S}\sim W_p(n,\boldsymbol{\Sigma})$ is available,
+with $E(\mathbf{S})=n\boldsymbol{\Sigma}$.
+The authors consider the quadratic loss
+\[
+L[(\boldsymbol{\xi},\boldsymbol{\Sigma}),\hat{\boldsymbol{\xi}}]
+=(\boldsymbol{\xi}-\hat{\boldsymbol{\xi}})'
+\boldsymbol{\Sigma}^{-1}
+(\boldsymbol{\xi}-\hat{\boldsymbol{\xi}}).
+\]
+The proposed estimator is
+\[
+\varphi(\mathbf{X},\mathbf{S})
+=\left(1-\frac{c}{\mathbf{X}'\mathbf{S}^{-1}\mathbf{X}}\right)
+\mathbf{X}.
+\]
+For $n\geq p$, the optimal parameter is
+$c^*=(p-2)/(n-p+3)$.
+The corresponding risk is
+\[
+\rho[(\boldsymbol{\xi},\boldsymbol{\Sigma}),\varphi]
+=p-\frac{n-p+1}{n-p+3}(p-2)^2
+E\frac{1}{p-2+2K},
+\]
+where $K\sim\operatorname{Poisson}
+(\boldsymbol{\xi}'\boldsymbol{\Sigma}^{-1}
+\boldsymbol{\xi}/2)$.
+The proposed estimator dominates the usual estimator
+under the specified loss when $p\geq3$.
+
+\noindent\textbf{General Loss Functions.}
+The authors investigate whether the inadmissibility phenomenon
+depends on the use of an unbounded quadratic loss.
+They consider a more general loss function
+\[
+L(\boldsymbol{\xi},\hat{\boldsymbol{\xi}})
+=F(\|\hat{\boldsymbol{\xi}}-\boldsymbol{\xi}\|^2),
+\]
+where $F$ is continuously differentiable, concave, and has
+a bounded derivative.
+The proposed estimator is
+\[
+\varphi(\mathbf{X})
+=\left(1-\frac{b}{a+\|\mathbf{X}\|^2}\right)\mathbf{X}.
+\]
+Under suitable conditions on $F$, for sufficiently small positive
+$b$ and sufficiently large $a$, the authors establish that
+\[
+\rho(\boldsymbol{\xi},\varphi)
+<E F(\|\mathbf{X}-\boldsymbol{\xi}\|^2).
+\]
+This shows that the inadmissibility phenomenon is not restricted
+to unbounded quadratic loss.
+
+\noindent\textbf{Non-normal Distributions.}
+The authors further relax the normality assumption.
+Suppose that $\mathbf{X}$ has mean $\boldsymbol{\xi}$,
+uncorrelated coordinates, and bounded fourth central moments,
+$E(X_i-\xi_i)^4\leq C<\infty$.
+Let $\sigma_i^2=E(X_i-\xi_i)^2>0$.
+The proposed estimator for the $i$th coordinate is
+\[
+\hat{\xi}_i
+=\left(
+1-\frac{b}{\sigma_i^2
+\left(a+\sum_{j=1}^{p}X_j^2/\sigma_j^2\right)}
+\right)X_i.
+\]
+For $p\geq3$, $0<b<2(p-2)\min_i\sigma_i^2$,
+and sufficiently large $a$, the authors state that
+\[
+E\sum_{i=1}^{p}(\hat{\xi}_i-\xi_i)^2
+<\sum_{i=1}^{p}\sigma_i^2.
+\]
+Therefore, normality is not necessary for the inadmissibility
+phenomenon. This result is stated without proof in the paper.
+
+\section{Insights}
+
+\noindent\textbf{Methodological Insights.}
+An unbiased estimator is not necessarily the best estimator under quadratic loss. Shrinkage can introduce bias but reduce the overall risk. The authors first construct a general class of estimators. They then derive the risk function and determine the optimal shrinkage parameter. I also learned that a method can be extended by gradually relaxing the original model assumptions.
+
+\noindent\textbf{Manuscript Organization.}
+The authors first review previous work and identify the research problem. They introduce the statistical model and the usual estimator. They then present the proposed estimator and its main theoretical results, followed by mathematical proofs. After establishing the main results, they provide statistical interpretations and extend the method to more general settings. This gives the paper a clear research structure.
+\end{document}
+
